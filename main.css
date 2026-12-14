@@ -1,0 +1,754 @@
+/* ==================================================
+   RESET
+================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 28%,
+      #3a0014 0%,
+      #170008 32%,
+      #080003 58%,
+      #000 100%
+    );
+
+  color: #fff;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+}
+
+
+/* ==================================================
+   PAGE
+================================================== */
+
+.page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+
+  padding:
+    45px
+    30px
+    55px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* ==================================================
+   INTRO
+================================================== */
+
+.intro {
+  position: relative;
+  z-index: 50;
+
+  text-align: center;
+
+  width: min(1100px, 100%);
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  margin:
+    0
+    0
+    8px;
+
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  color: #ff1493;
+}
+
+.intro h1 {
+  margin: 0;
+
+  font-size:
+    clamp(
+      3.8rem,
+      8vw,
+      8.5rem
+    );
+
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+  text-transform: lowercase;
+  color: #fff;
+
+  text-shadow:
+    0 0 20px
+    rgba(
+      255,
+      20,
+      147,
+      0.45
+    );
+}
+
+.intro-copy {
+  margin:
+    16px
+    0
+    0;
+
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.58
+    );
+}
+
+
+/* ==================================================
+   EXPERIENCE
+================================================== */
+
+.experience {
+  position: relative;
+
+  width:
+    min(
+      1100px,
+      100%
+    );
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+
+/* ==================================================
+   LEVER AREA
+================================================== */
+
+.lever-area {
+  position: relative;
+  z-index: 40;
+
+  width:
+    clamp(
+      120px,
+      13vw,
+      170px
+    );
+
+  flex-shrink: 0;
+
+  margin-right: -10px;
+
+  transform:
+    translateY(230px);
+}
+
+
+/* ==================================================
+   LEVER
+================================================== */
+
+.lever {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+.lever img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+
+  transition:
+    filter 0.25s ease;
+}
+
+
+/* ==================================================
+   LEVER HOVER
+================================================== */
+
+.lever:hover {
+  transform:
+    scale(1.04);
+
+  filter:
+    brightness(1.14)
+    drop-shadow(
+      0 0 22px
+      rgba(
+        255,
+        20,
+        147,
+        0.75
+      )
+    );
+}
+
+.lever:hover img {
+  filter:
+    saturate(1.12);
+}
+
+
+/* ==================================================
+   LEVER ACTIVE
+================================================== */
+
+.lever.pulling {
+  transform:
+    translateY(12px)
+    scale(0.98);
+
+  filter:
+    brightness(1.2)
+    drop-shadow(
+      0 0 30px
+      rgba(
+        255,
+        20,
+        147,
+        0.95
+      )
+    );
+}
+
+
+/* ==================================================
+   MACHINE
+================================================== */
+
+.machine {
+  position: relative;
+  z-index: 10;
+
+  width:
+    min(
+      760px,
+      76vw
+    );
+
+  flex-shrink: 0;
+}
+
+.machine-image {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+  width: 100%;
+  height: auto;
+
+  pointer-events: none;
+  user-select: none;
+
+  filter:
+    drop-shadow(
+      0 35px 40px
+      rgba(
+        0,
+        0,
+        0,
+        0.7
+      )
+    );
+}
+
+
+/* ==================================================
+   MACHINE MARQUEE
+================================================== */
+
+.marquee {
+  position: absolute;
+  z-index: 15;
+
+  top: 16.5%;
+  left: 18%;
+  width: 64%;
+
+  text-align: center;
+  pointer-events: none;
+}
+
+.marquee p {
+  margin: 0;
+
+  font-size:
+    clamp(
+      0.9rem,
+      2vw,
+      1.7rem
+    );
+
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  color: #c00040;
+}
+
+.marquee span {
+  display: block;
+  margin-top: 6px;
+
+  font-size:
+    clamp(
+      0.35rem,
+      0.8vw,
+      0.58rem
+    );
+
+  font-weight: 700;
+  letter-spacing: 0.23em;
+  color: #8d5d20;
+}
+
+
+/* ==================================================
+   REELS
+================================================== */
+
+.reel {
+  position: absolute;
+  z-index: 20;
+
+  top: 36.2%;
+  width: 21%;
+  height: 22.3%;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px;
+  border-radius: 12%;
+
+  text-align: center;
+  color: #111;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #fff9f5 52%,
+      #e7dfdc 100%
+    );
+
+  box-shadow:
+    inset 0 0 25px
+    rgba(
+      0,
+      0,
+      0,
+      0.13
+    );
+}
+
+.reel-1 {
+  left: 16.3%;
+}
+
+.reel-2 {
+  left: 39.6%;
+}
+
+.reel-3 {
+  left: 63%;
+}
+
+
+/* ==================================================
+   REEL CONTENT
+================================================== */
+
+.reel-content {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+}
+
+.reel-icon {
+  display: block;
+
+  font-size:
+    clamp(
+      1.7rem,
+      4vw,
+      3.3rem
+    );
+
+  line-height: 1;
+}
+
+.reel strong {
+  display: block;
+  max-width: 100%;
+
+  font-size:
+    clamp(
+      0.55rem,
+      1.3vw,
+      1rem
+    );
+
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.reel small {
+  display: block;
+  width: 90%;
+
+  font-size:
+    clamp(
+      0.32rem,
+      0.65vw,
+      0.52rem
+    );
+
+  line-height: 1.2;
+  color: #777;
+}
+
+
+/* ==================================================
+   REEL SPIN
+================================================== */
+
+.reel.spinning
+.reel-content {
+  animation:
+    reel-spin
+    0.1s
+    linear
+    infinite;
+
+  filter: blur(3px);
+}
+
+@keyframes reel-spin {
+
+  0% {
+    transform:
+      translateY(-32%);
+  }
+
+  50% {
+    transform:
+      translateY(32%);
+  }
+
+  100% {
+    transform:
+      translateY(-32%);
+  }
+
+}
+
+
+/* ==================================================
+   MACHINE STATUS
+================================================== */
+
+.machine-status {
+  position: absolute;
+  z-index: 25;
+
+  left: 50%;
+  bottom: 18.2%;
+  width: 45%;
+
+  transform:
+    translateX(-50%);
+
+  text-align: center;
+
+  font-size:
+    clamp(
+      0.4rem,
+      0.9vw,
+      0.68rem
+    );
+
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ffd65c;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.2s ease;
+}
+
+
+/* ==================================================
+   FLASH WHEN RESULT APPEARS
+================================================== */
+
+.machine.win-flash {
+  animation:
+    machine-flash
+    0.4s
+    ease;
+}
+
+@keyframes machine-flash {
+
+  0% {
+    filter: brightness(1);
+  }
+
+  45% {
+    filter: brightness(1.32);
+  }
+
+  100% {
+    filter: brightness(1);
+  }
+
+}
+
+
+/* ==================================================
+   CONCEPT STATEMENT
+================================================== */
+
+.statement {
+  width:
+    min(
+      720px,
+      88vw
+    );
+
+  margin-top: -5px;
+
+  display: grid;
+  grid-template-columns:
+    45px
+    1fr;
+
+  gap: 25px;
+
+  padding-top: 25px;
+
+  border-top:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.18
+    );
+}
+
+.statement-number {
+  margin: 0;
+
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ff1493;
+}
+
+.statement p:last-child {
+  margin: 0;
+
+  font-size:
+    clamp(
+      1.3rem,
+      2.4vw,
+      2rem
+    );
+
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+
+/* ==================================================
+   FOOTER
+================================================== */
+
+footer {
+  width:
+    min(
+      720px,
+      88vw
+    );
+
+  margin-top: 35px;
+
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 0.52rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.4
+    );
+}
+
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media (max-width: 900px) {
+
+  .machine {
+    width: 78vw;
+  }
+
+  .lever-area {
+    width: 14vw;
+    min-width: 105px;
+
+    margin-right: -6px;
+
+    transform:
+      translateY(180px);
+  }
+
+}
+
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 720px) {
+
+  .page {
+    padding:
+      35px
+      12px
+      50px;
+  }
+
+  .intro {
+    margin-bottom: 20px;
+  }
+
+  .experience {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .machine {
+    width: 96vw;
+    order: 1;
+  }
+
+  .lever-area {
+    order: 2;
+
+    width: 130px;
+    min-width: 0;
+
+    margin-right: 0;
+    margin-top: -70px;
+
+    transform: none;
+
+    align-self: flex-start;
+    margin-left: 4vw;
+  }
+
+  .reel small {
+    display: none;
+  }
+
+  .statement {
+    margin-top: 10px;
+  }
+
+}
+
+
+/* ==================================================
+   VERY SMALL SCREEN
+================================================== */
+
+@media (max-width: 480px) {
+
+  .intro h1 {
+    font-size:
+      clamp(
+        3rem,
+        17vw,
+        5rem
+      );
+  }
+
+  .eyebrow {
+    font-size: 0.52rem;
+  }
+
+  .intro-copy {
+    font-size: 0.55rem;
+  }
+
+  .lever-area {
+    width: 115px;
+    margin-top: -55px;
+  }
+
+  .statement {
+    grid-template-columns:
+      30px
+      1fr;
+    gap: 14px;
+  }
+
+}
